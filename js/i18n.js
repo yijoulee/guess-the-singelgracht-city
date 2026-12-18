@@ -30,6 +30,7 @@ const I18N = {
     "shape.bastion": "Bastioned ring",
     "shape.oval": "Organic oval",
     "shape.half": "Half ring on a river",
+    "shape.hybrid": "Hybrid",
 
     "play.level": "World 3",
     "play.title": "Play",
@@ -120,6 +121,7 @@ const I18N = {
     "shape.bastion": "Ring met bastions",
     "shape.oval": "Organisch ovaal",
     "shape.half": "Halve ring aan een rivier",
+    "shape.hybrid": "Hybride",
 
     "play.level": "Wereld 3",
     "play.title": "Spelen",

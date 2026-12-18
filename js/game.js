@@ -12,7 +12,7 @@
   const TICK_MS = 180;          // snake speed: ms per cell (bigger 12x12 cells, so slower steps)
 
   // id: answer and image name, display: shown name, fact: shown after the round,
-  // shape: singel type shown after the round and in the gallery (star | bastion | oval | half)
+  // shape: singel type shown after the round and in the gallery (star | bastion | oval | half | hybrid)
   const CITIES = [
     { id: "alkmaar", display: "Alkmaar", shape: "bastion",
       fact: { en: "Famous for its traditional cheese market, held on the Waagplein on Friday mornings in spring and summer.",
@@ -44,7 +44,7 @@
     { id: "groningen", display: "Groningen", shape: "oval",
       fact: { en: "The old centre is ringed by the Diepenring canal, with the Martinitoren (about 97 m) rising in the middle.",
               nl: "De binnenstad wordt omringd door de Diepenring, met de Martinitoren (ongeveer 97 m) in het midden." } },
-    { id: "haarlem", display: "Haarlem", shape: "bastion",
+    { id: "haarlem", display: "Haarlem", shape: "hybrid",
       fact: { en: "The Grote Markt is dominated by the St.-Bavokerk; the painter Frans Hals lived and worked here.",
               nl: "De Grote Markt wordt gedomineerd door de St.-Bavokerk; de schilder Frans Hals woonde en werkte hier." } },
     { id: "leeuwarden", display: "Leeuwarden", shape: "bastion",
