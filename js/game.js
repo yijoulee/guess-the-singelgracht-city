@@ -62,7 +62,7 @@
     { id: "utrecht", display: "Utrecht", shape: "oval",
       fact: { en: "The Dom Tower, about 112 m tall, is the highest church tower in the Netherlands.",
               nl: "De Domtoren, ongeveer 112 m hoog, is de hoogste kerktoren van Nederland." } },
-    { id: "woerden", display: "Woerden", shape: "star",
+    { id: "woerden", display: "Woerden", shape: "bastion",
       fact: { en: "A fortified town on the Oude Rijn with a 15th-century castle, once part of the Old Dutch Waterline.",
               nl: "Een vestingstadje aan de Oude Rijn met een 15e-eeuws kasteel, ooit onderdeel van de Oude Hollandse Waterlinie." } },
     { id: "zwolle", display: "Zwolle", shape: "bastion",
