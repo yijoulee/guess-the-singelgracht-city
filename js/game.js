@@ -13,59 +13,60 @@
 
   // id: answer and image name, display: shown name, fact: shown after the round,
   // shape: singel type shown after the round and in the gallery (star | bastion | oval | half | hybrid)
+  // lat / lon: centre of the old town, used for the pins on the city map
   const CITIES = [
-    { id: "alkmaar", display: "Alkmaar", shape: "bastion",
+    { id: "alkmaar", display: "Alkmaar", shape: "bastion", lat: 52.6317, lon: 4.7486,
       fact: { en: "Famous for its traditional cheese market, held on the Waagplein on Friday mornings in spring and summer.",
               nl: "Bekend om de traditionele kaasmarkt, die in lente en zomer op vrijdagochtend op het Waagplein wordt gehouden." } },
-    { id: "amersfoort", display: "Amersfoort", shape: "oval",
+    { id: "amersfoort", display: "Amersfoort", shape: "oval", lat: 52.1561, lon: 5.3878,
       fact: { en: "Its Koppelpoort, from around 1400, is a combined land and water gate over the river Eem.",
               nl: "De Koppelpoort, van rond 1400, is een gecombineerde land- en waterpoort over de Eem." } },
-    { id: "amsterdam", display: "Amsterdam", shape: "half",
+    { id: "amsterdam", display: "Amsterdam", shape: "half", lat: 52.373, lon: 4.8925,
       fact: { en: "The 17th-century canal ring inside the Singelgracht has been a UNESCO World Heritage Site since 2010.",
               nl: "De 17e-eeuwse grachtengordel binnen de Singelgracht staat sinds 2010 op de UNESCO-Werelderfgoedlijst." } },
-    { id: "bourtange", display: "Bourtange", shape: "star",
+    { id: "bourtange", display: "Bourtange", shape: "star", lat: 53.0067, lon: 7.1914,
       fact: { en: "A star fort near the German border, founded in 1593 and later restored to its 18th-century shape.",
               nl: "Een vestingster vlak bij de Duitse grens, gesticht in 1593 en later teruggebracht in de 18e-eeuwse vorm." } },
-    { id: "delft", display: "Delft", shape: "oval",
+    { id: "delft", display: "Delft", shape: "oval", lat: 52.0116, lon: 4.3593,
       fact: { en: "Home of Delft Blue pottery and the painter Johannes Vermeer. William of Orange was assassinated here in 1584.",
               nl: "Thuis van Delfts Blauw en de schilder Johannes Vermeer. Willem van Oranje werd hier in 1584 vermoord." } },
-    { id: "deventer", display: "Deventer", shape: "half",
+    { id: "deventer", display: "Deventer", shape: "half", lat: 52.2515, lon: 6.16,
       fact: { en: "One of the oldest cities in the Netherlands, a Hanseatic trading town on the river IJssel.",
               nl: "Een van de oudste steden van Nederland, een Hanzestad aan de IJssel." } },
-    { id: "dordrecht", display: "Dordrecht", shape: "half",
+    { id: "dordrecht", display: "Dordrecht", shape: "half", lat: 51.8133, lon: 4.669,
       fact: { en: "Received city rights in 1220, making it the oldest city in the County of Holland.",
               nl: "Kreeg in 1220 stadsrechten en is daarmee de oudste stad van het graafschap Holland." } },
-    { id: "franeker", display: "Franeker", shape: "oval",
+    { id: "franeker", display: "Franeker", shape: "oval", lat: 53.1867, lon: 5.5422,
       fact: { en: "Home to the Eise Eisinga Planetarium (1781), the oldest working planetarium in the world.",
               nl: "Thuis van het Eise Eisinga Planetarium (1781), het oudste nog werkende planetarium ter wereld." } },
-    { id: "gouda", display: "Gouda", shape: "oval",
+    { id: "gouda", display: "Gouda", shape: "oval", lat: 52.0115, lon: 4.7105,
       fact: { en: "Known for cheese, stroopwafels and the famous stained-glass windows of the Sint-Janskerk.",
               nl: "Bekend om kaas, stroopwafels en de beroemde glas-in-loodramen van de Sint-Janskerk." } },
-    { id: "groningen", display: "Groningen", shape: "oval",
+    { id: "groningen", display: "Groningen", shape: "oval", lat: 53.219, lon: 6.568,
       fact: { en: "The old centre is ringed by the Diepenring canal, with the Martinitoren (about 97 m) rising in the middle.",
               nl: "De binnenstad wordt omringd door de Diepenring, met de Martinitoren (ongeveer 97 m) in het midden." } },
-    { id: "haarlem", display: "Haarlem", shape: "hybrid",
+    { id: "haarlem", display: "Haarlem", shape: "hybrid", lat: 52.381, lon: 4.637,
       fact: { en: "The Grote Markt is dominated by the St.-Bavokerk; the painter Frans Hals lived and worked here.",
               nl: "De Grote Markt wordt gedomineerd door de St.-Bavokerk; de schilder Frans Hals woonde en werkte hier." } },
-    { id: "leeuwarden", display: "Leeuwarden", shape: "bastion",
+    { id: "leeuwarden", display: "Leeuwarden", shape: "bastion", lat: 53.2024, lon: 5.7962,
       fact: { en: "Capital of Friesland, with the leaning Oldehove tower. European Capital of Culture in 2018.",
               nl: "Hoofdstad van Friesland, met de scheve toren Oldehove. Culturele Hoofdstad van Europa in 2018." } },
-    { id: "leiden", display: "Leiden", shape: "bastion",
+    { id: "leiden", display: "Leiden", shape: "bastion", lat: 52.159, lon: 4.49,
       fact: { en: "Home to the oldest university in the Netherlands, founded in 1575.",
               nl: "Thuis van de oudste universiteit van Nederland, opgericht in 1575." } },
-    { id: "middelburg", display: "Middelburg", shape: "bastion",
+    { id: "middelburg", display: "Middelburg", shape: "bastion", lat: 51.4988, lon: 3.6136,
       fact: { en: "Capital of Zeeland; the abbey tower, nicknamed 'Lange Jan', rises above the town.",
               nl: "Hoofdstad van Zeeland; de abdijtoren, bijgenaamd 'Lange Jan', torent boven de stad uit." } },
-    { id: "naarden", display: "Naarden", shape: "star",
+    { id: "naarden", display: "Naarden", shape: "star", lat: 52.2958, lon: 5.1617,
       fact: { en: "A textbook star fortress with six bastions and a double ring of walls and moats.",
               nl: "Een schoolvoorbeeld van een vestingstad met zes bastions en een dubbele ring van wallen en grachten." } },
-    { id: "utrecht", display: "Utrecht", shape: "oval",
+    { id: "utrecht", display: "Utrecht", shape: "oval", lat: 52.0907, lon: 5.1214,
       fact: { en: "The Dom Tower, about 112 m tall, is the highest church tower in the Netherlands.",
               nl: "De Domtoren, ongeveer 112 m hoog, is de hoogste kerktoren van Nederland." } },
-    { id: "woerden", display: "Woerden", shape: "bastion",
+    { id: "woerden", display: "Woerden", shape: "bastion", lat: 52.0855, lon: 4.8838,
       fact: { en: "A fortified town on the Oude Rijn with a 15th-century castle, once part of the Old Dutch Waterline.",
               nl: "Een vestingstadje aan de Oude Rijn met een 15e-eeuws kasteel, ooit onderdeel van de Oude Hollandse Waterlinie." } },
-    { id: "zwolle", display: "Zwolle", shape: "bastion",
+    { id: "zwolle", display: "Zwolle", shape: "bastion", lat: 52.5125, lon: 6.093,
       fact: { en: "A Hanseatic city whose singel still follows the star shape of its old bastions. Look for the Sassenpoort gate.",
               nl: "Een Hanzestad waarvan de singel nog de stervorm van de oude bastions volgt. Zoek de Sassenpoort." } }
   ];
@@ -348,9 +349,43 @@
     show(guessPrompt);
     // put the card on the half of the board away from where the snake crashed
     ovGuess.dataset.pos = snake[0].y >= GRID / 2 ? "top" : "bottom";
+    moveCard(0, 0);
     show(ovGuess);
     guessInput.focus({ preventScroll: true });
   }
+
+  // the Crash! card can be dragged anywhere on the board, so it never hides the uncovered map
+  let drag = null;
+  const moveCard = (x, y) => {
+    guessCard.style.transform = x || y ? `translate(${x}px, ${y}px)` : "";
+    guessCard.dataset.x = x; guessCard.dataset.y = y;
+  };
+  guessCard.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || e.target.closest("input, button, a")) return;
+    const card = guessCard.getBoundingClientRect(), board = ovGuess.getBoundingClientRect();
+    drag = {
+      id: e.pointerId, sx: e.clientX, sy: e.clientY,
+      ox: +guessCard.dataset.x || 0, oy: +guessCard.dataset.y || 0,
+      minX: board.left - card.left, maxX: board.right - card.right,
+      minY: board.top - card.top, maxY: board.bottom - card.bottom,
+    };
+    guessCard.setPointerCapture(e.pointerId);
+    guessCard.classList.add("dragging");
+    e.preventDefault();
+  });
+  guessCard.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = Math.min(drag.maxX, Math.max(drag.minX, e.clientX - drag.sx));
+    const dy = Math.min(drag.maxY, Math.max(drag.minY, e.clientY - drag.sy));
+    moveCard(drag.ox + dx, drag.oy + dy);
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null;
+    guessCard.classList.remove("dragging");
+  };
+  guessCard.addEventListener("pointerup", endDrag);
+  guessCard.addEventListener("pointercancel", endDrag);
 
   ovGuess.addEventListener("submit", e => {
     e.preventDefault();
@@ -519,10 +554,9 @@
     options.appendChild(o);
   });
 
-  // city gallery (folded section under the game): every city with its map and shape
-  const gallery = $("gallery");
-  const galleryShapes = [];
-  [...CITIES].sort((a, b) => a.display.localeCompare(b.display)).forEach(c => {
+  // city card: satellite image, name and singel shape (used in the map popups and the fallback grid)
+  const shapeLabels = [];
+  function cityCard(c) {
     const fig = document.createElement("figure");
     fig.className = "gallery-item";
     const img = document.createElement("img");
@@ -534,14 +568,52 @@
     const name = document.createElement("strong");
     name.textContent = c.display;
     const shape = document.createElement("span");
+    shape.textContent = t("shape." + c.shape);
     cap.append(name, shape);
     fig.append(img, cap);
-    gallery.appendChild(fig);
-    galleryShapes.push([shape, c.shape]);
-  });
-  const renderGallery = () => galleryShapes.forEach(([el, sh]) => { el.textContent = t("shape." + sh); });
-  onLanguageChange(renderGallery);
-  renderGallery();
+    shapeLabels.push([shape, c.shape]);
+    return fig;
+  }
+  onLanguageChange(() => shapeLabels.forEach(([el, sh]) => { el.textContent = t("shape." + sh); }));
+
+  // "All cities" (folded, it gives the answers away): a map with a pin per city.
+  // The map is built the first time the section is opened, so Leaflet gets its real size.
+  const fold = document.querySelector(".gallery-fold");
+  const mapEl = $("city-map");
+  const gallery = $("gallery");
+  const sortedCities = [...CITIES].sort((a, b) => a.display.localeCompare(b.display));
+  let cityMap = null;
+
+  function buildMap() {
+    cityMap = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 6, maxZoom: 16 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(cityMap);
+    const icon = L.divIcon({ className: "city-pin", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12] });
+    const points = [];
+    sortedCities.forEach(c => {
+      const marker = L.marker([c.lat, c.lon], { icon, title: c.display, alt: c.display, riseOnHover: true }).addTo(cityMap);
+      marker.bindPopup(() => cityCard(c), { className: "city-popup", minWidth: 220, maxWidth: 220, autoPanPadding: [24, 24] });
+      points.push([c.lat, c.lon]);
+    });
+    cityMap.fitBounds(points, { padding: [36, 36] });
+    // wheel zoom only after a click on the map, so the page still scrolls past it
+    cityMap.on("click", () => cityMap.scrollWheelZoom.enable());
+    mapEl.addEventListener("mouseleave", () => cityMap.scrollWheelZoom.disable());
+  }
+
+  if (window.L) {
+    fold.addEventListener("toggle", () => {
+      if (!fold.open) return;
+      if (!cityMap) buildMap(); else cityMap.invalidateSize();
+    });
+  } else {
+    // no Leaflet (offline or blocked): show the plain grid of city cards instead
+    hide(mapEl);
+    show(gallery);
+    sortedCities.forEach(c => gallery.appendChild(cityCard(c)));
+  }
   applyLanguage(currentLang);
   newRound();
   requestAnimationFrame(loop);
