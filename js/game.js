@@ -14,6 +14,8 @@
   // id: answer and image name, display: shown name, fact: shown after the round,
   // shape: singel type shown after the round and in the gallery (star | bastion | oval | half | hybrid)
   // lat / lon: centre of the old town, used for the pins on the city map
+  // country: shown in the city card (default nl), ext: image type in cities/ (default png),
+  // alt: other accepted answers (local or foreign names)
   const CITIES = [
     { id: "alkmaar", display: "Alkmaar", shape: "bastion", lat: 52.6317, lon: 4.7486,
       fact: { en: "Famous for its traditional cheese market, held on the Waagplein on Friday mornings in spring and summer.",
@@ -68,7 +70,115 @@
               nl: "Een vestingstadje aan de Oude Rijn met een 15e-eeuws kasteel, ooit onderdeel van de Oude Hollandse Waterlinie." } },
     { id: "zwolle", display: "Zwolle", shape: "bastion", lat: 52.5125, lon: 6.093,
       fact: { en: "A Hanseatic city whose singel still follows the star shape of its old bastions. Look for the Sassenpoort gate.",
-              nl: "Een Hanzestad waarvan de singel nog de stervorm van de oude bastions volgt. Zoek de Sassenpoort." } }
+              nl: "Een Hanzestad waarvan de singel nog de stervorm van de oude bastions volgt. Zoek de Sassenpoort." } },
+    // added December 2026: towns found with the find-singelgracht scan, across the Netherlands and Europe
+    { id: "bergues", display: "Bergues", shape: "bastion", lat: 50.9686, lon: 2.4339, country: "fr", ext: "jpg",
+      alt: ["sint-winoksbergen", "winoksbergen"],
+      fact: { en: "A Flemish town in the far north of France, ringed by Vauban's fortifications. It is the setting of the 2008 comedy Bienvenue chez les Ch'tis.",
+              nl: "Een Vlaams stadje (Sint-Winoksbergen) in het uiterste noorden van Frankrijk, omringd door vestingwerken van Vauban. Het is het decor van de komedie Bienvenue chez les Ch'tis uit 2008." } },
+    { id: "bolsward", display: "Bolsward", shape: "oval", lat: 53.0647, lon: 5.5311, country: "nl", ext: "jpg",
+      alt: ["boalsert"],
+      fact: { en: "One of the Frisian eleven cities on the Elfstedentocht route. Its Renaissance town hall and Martinikerk stand inside the ring canal.",
+              nl: "Een van de Friese elf steden op de route van de Elfstedentocht. Het renaissance-stadhuis en de Martinikerk staan binnen de ringgracht." } },
+    { id: "brielle", display: "Brielle", shape: "bastion", lat: 51.9025, lon: 4.1625, country: "nl", ext: "jpg",
+      alt: ["briel", "den briel"],
+      fact: { en: "On 1 April 1572 the Sea Beggars captured Den Briel, the first town in the Low Countries taken from Spanish rule in the revolt.",
+              nl: "Op 1 april 1572 veroverden de Watergeuzen Den Briel, de eerste stad in de Nederlanden die in de Opstand op de Spanjaarden werd ingenomen." } },
+    { id: "coevorden", display: "Coevorden", shape: "star", lat: 52.6608, lon: 6.7406, country: "nl", ext: "jpg",
+      fact: { en: "Rebuilt around 1600 as an ideal fortress town with seven bastions, guarding the route between Drenthe and Germany. Its streets fan out from the centre.",
+              nl: "Rond 1600 herbouwd als ideale vestingstad met zeven bastions, die de route tussen Drenthe en Duitsland bewaakte. De straten waaieren uit vanaf het midden." } },
+    { id: "copenhagen-christianshavn", display: "Christianshavn (Copenhagen)", shape: "half", lat: 55.6725, lon: 12.5925, country: "dk", ext: "jpg",
+      alt: ["christianshavn", "copenhagen", "kopenhagen", "kobenhavn"],
+      fact: { en: "Laid out from 1618 by King Christian IV on reclaimed land, on the model of Amsterdam. Its bastioned rampart and moat still line the district's eastern side.",
+              nl: "Vanaf 1618 door koning Christiaan IV op opgespoten land aangelegd, naar het voorbeeld van Amsterdam. De wal en gracht met bastions liggen nog langs de oostkant van de wijk." } },
+    { id: "culemborg", display: "Culemborg", shape: "oval", lat: 51.9561, lon: 5.2286, country: "nl", ext: "jpg",
+      fact: { en: "Birthplace of Jan van Riebeeck, who founded the Dutch settlement at the Cape of Good Hope in 1652.",
+              nl: "Geboorteplaats van Jan van Riebeeck, die in 1652 de Nederlandse nederzetting aan Kaap de Goede Hoop stichtte." } },
+    { id: "doesburg", display: "Doesburg", shape: "half", lat: 52.0128, lon: 6.1394, country: "nl", ext: "jpg",
+      fact: { en: "A small Hanseatic town on the IJssel, with city rights since 1237.",
+              nl: "Een klein Hanzestadje aan de IJssel, met stadsrechten sinds 1237." } },
+    { id: "dokkum", display: "Dokkum", shape: "bastion", lat: 53.3261, lon: 5.9989, country: "nl", ext: "jpg",
+      fact: { en: "Saint Boniface was killed near Dokkum in 754. Two windmills still stand on the town's bastions.",
+              nl: "Bij Dokkum werd in 754 Bonifatius vermoord. Op de bastions van de stad staan nog twee molens." } },
+    { id: "elburg", display: "Elburg", shape: "bastion", lat: 52.4483, lon: 5.835, country: "nl", ext: "jpg",
+      fact: { en: "A Hanseatic town rebuilt to a regular plan in the late 14th century: a rectangle of straight streets inside a moat.",
+              nl: "Een Hanzestad die eind 14e eeuw volgens een regelmatig plan werd herbouwd: een rechthoek van rechte straten binnen een gracht." } },
+    { id: "gdansk", display: "Gdańsk", shape: "half", lat: 54.3489, lon: 18.6533, country: "pl", ext: "jpg",
+      alt: ["danzig"],
+      fact: { en: "The great Hanseatic port on the Motława. Its 17th-century bastioned ring was built in the Dutch manner, partly by Dutch engineers.",
+              nl: "De grote Hanzehaven aan de Motława. De 17e-eeuwse ring met bastions werd op z'n Nederlands aangelegd, deels door Nederlandse ingenieurs." } },
+    { id: "gorinchem", display: "Gorinchem", shape: "bastion", lat: 51.8306, lon: 4.9744, country: "nl", ext: "jpg",
+      alt: ["gorkum"],
+      fact: { en: "A fortress town where the Linge meets the Merwede, with one of the most complete rings of ramparts in the Netherlands.",
+              nl: "Een vestingstad waar de Linge in de Merwede uitmondt, met een van de meest complete vestingwallen van Nederland." } },
+    { id: "gothenburg", display: "Gothenburg", shape: "bastion", lat: 57.705, lon: 11.9667, country: "se", ext: "jpg",
+      alt: ["goteborg", "gotenburg"],
+      fact: { en: "Founded in 1621 by King Gustav II Adolf and laid out by Dutch planners, with canals and a bastioned moat, the Vallgraven.",
+              nl: "In 1621 gesticht door koning Gustaaf II Adolf en door Nederlandse planners aangelegd, met grachten en een gracht met bastions, de Vallgraven." } },
+    { id: "gravelines", display: "Gravelines", shape: "star", lat: 50.9867, lon: 2.1278, country: "fr", ext: "jpg",
+      alt: ["grevelingen"],
+      fact: { en: "A star-shaped Vauban fortress near Dunkirk, where the Aa meets the sea. The Spanish Armada was attacked off this coast in 1588.",
+              nl: "Een stervormige vesting van Vauban bij Duinkerken (Grevelingen), waar de Aa in zee uitkomt. Voor deze kust werd in 1588 de Spaanse Armada aangevallen." } },
+    { id: "harlingen", display: "Harlingen", shape: "bastion", lat: 53.1747, lon: 5.4161, country: "nl", ext: "jpg",
+      alt: ["harns"],
+      fact: { en: "Friesland's port on the Wadden Sea, where the ferries leave for Terschelling and Vlieland.",
+              nl: "De Friese haven aan de Waddenzee, waar de veerboten naar Terschelling en Vlieland vertrekken." } },
+    { id: "hasselt", display: "Hasselt", shape: "half", lat: 52.5917, lon: 6.0942, country: "nl", ext: "jpg",
+      fact: { en: "A small Hanseatic town on the Zwarte Water in Overijssel. Not the Belgian city of the same name!",
+              nl: "Een klein Hanzestadje aan het Zwarte Water in Overijssel. Niet de Belgische stad met dezelfde naam!" } },
+    { id: "hellevoetsluis", display: "Hellevoetsluis", shape: "star", lat: 51.8217, lon: 4.1336, country: "nl", ext: "jpg",
+      alt: ["hellevoet"],
+      fact: { en: "The Dutch navy's war harbour from the 17th century. The fortress still holds one of the oldest dry docks in the country.",
+              nl: "Vanaf de 17e eeuw de oorlogshaven van de Nederlandse vloot. In de vesting ligt nog een van de oudste droogdokken van het land." } },
+    { id: "heusden", display: "Heusden", shape: "star", lat: 51.7333, lon: 5.1394, country: "nl", ext: "jpg",
+      fact: { en: "A fortress town on the Maas, rebuilt between 1968 and 1980 to its 17th-century shape, bastions and windmills included.",
+              nl: "Een vestingstadje aan de Maas, tussen 1968 en 1980 in de 17e-eeuwse vorm hersteld, bastions en molens inbegrepen." } },
+    { id: "hulst", display: "Hulst", shape: "star", lat: 51.28, lon: 4.0533, country: "nl", ext: "jpg",
+      fact: { en: "A Zeeland town close to the Belgian border, with an almost complete ring of ramparts and bastions around its centre.",
+              nl: "Een Zeeuwse stad vlak bij de Belgische grens, met een bijna complete ring van wallen en bastions rond het centrum." } },
+    { id: "kampen", display: "Kampen", shape: "half", lat: 52.5556, lon: 5.9156, country: "nl", ext: "jpg",
+      fact: { en: "A powerful Hanseatic port on the IJssel in the Middle Ages. Three of its city gates still stand.",
+              nl: "In de middeleeuwen een machtige Hanzehaven aan de IJssel. Drie van de stadspoorten staan er nog." } },
+    { id: "lier", display: "Lier", shape: "oval", lat: 51.1314, lon: 4.5703, country: "be", ext: "jpg",
+      alt: ["lierre"],
+      fact: { en: "A Flemish town south-east of Antwerp, known for the Zimmer Tower and its astronomical clock. The old ramparts are now a green ring.",
+              nl: "Een Vlaamse stad ten zuidoosten van Antwerpen, bekend om de Zimmertoren met zijn astronomische klok. De oude vesten zijn nu een groene ring." } },
+    { id: "mechelen", display: "Mechelen", shape: "oval", lat: 51.0281, lon: 4.4803, country: "be", ext: "jpg",
+      alt: ["malines"],
+      fact: { en: "Capital of the Burgundian Netherlands under Margaret of Austria. St Rumbold's Tower rises above the old town.",
+              nl: "Hoofdstad van de Bourgondische Nederlanden onder Margaretha van Oostenrijk. De Sint-Romboutstoren rijst boven de oude stad uit." } },
+    { id: "muiden", display: "Muiden", shape: "half", lat: 52.3297, lon: 5.0697, country: "nl", ext: "jpg",
+      fact: { en: "Guards the mouth of the Vecht. At the water's edge stands the Muiderslot, where the poet P.C. Hooft gathered his circle of friends.",
+              nl: "Bewaakt de monding van de Vecht. Aan het water staat het Muiderslot, waar de dichter P.C. Hooft de Muiderkring om zich heen verzamelde." } },
+    { id: "oudewater", display: "Oudewater", shape: "oval", lat: 52.0247, lon: 4.8686, country: "nl", ext: "jpg",
+      fact: { en: "Famous for its Heksenwaag, the witches' weighing house, where people accused of witchcraft could get a certificate that they were not too light.",
+              nl: "Bekend om de Heksenwaag, waar mensen die van hekserij werden beschuldigd een bewijs konden krijgen dat ze niet te licht waren." } },
+    { id: "s-hertogenbosch", display: "'s-Hertogenbosch", shape: "bastion", lat: 51.6886, lon: 5.3036, country: "nl", ext: "jpg",
+      alt: ["den bosch", "hertogenbosch", "bois-le-duc"],
+      fact: { en: "Birthplace of the painter Hieronymus Bosch. The Binnendieze, a waterway that partly runs under the houses, flows through the old town.",
+              nl: "Geboorteplaats van de schilder Jheronimus Bosch. Door de oude stad stroomt de Binnendieze, een waterloop die deels onder de huizen door loopt." } },
+    { id: "sneek", display: "Sneek", shape: "oval", lat: 53.0328, lon: 5.6589, country: "nl", ext: "jpg",
+      alt: ["snits"],
+      fact: { en: "A Frisian water town and one of the eleven cities. Its 17th-century Waterpoort is the symbol of the town.",
+              nl: "Een Friese waterstad en een van de elf steden. De 17e-eeuwse Waterpoort is het symbool van de stad." } },
+    { id: "tholen", display: "Tholen", shape: "bastion", lat: 51.5317, lon: 4.2206, country: "nl", ext: "jpg",
+      fact: { en: "The little fortified capital of the former island of Tholen in Zeeland. Its moat and ramparts still ring the old centre.",
+              nl: "Het vestingstadje op het voormalige eiland Tholen in Zeeland. Gracht en wallen omringen nog steeds de oude kern." } },
+    { id: "veere", display: "Veere", shape: "bastion", lat: 51.5483, lon: 3.6667, country: "nl", ext: "jpg",
+      fact: { en: "Once a rich port that held the staple of the Scottish wool trade. The Schotse Huizen on the quay still recall it.",
+              nl: "Ooit een rijke haven met het stapelrecht voor de Schotse wolhandel. De Schotse Huizen aan de kade herinneren er nog aan." } },
+    { id: "vianen", display: "Vianen", shape: "bastion", lat: 51.9922, lon: 5.0919, country: "nl", ext: "jpg",
+      fact: { en: "A grid-planned town on the Lek, across the river from Utrecht's south. The Lekpoort is its last surviving gate.",
+              nl: "Een stadje met een regelmatig stratenplan aan de Lek, tegenover het zuiden van Utrecht. De Lekpoort is de enige overgebleven stadspoort." } },
+    { id: "weesp", display: "Weesp", shape: "half", lat: 52.3078, lon: 5.0419, country: "nl", ext: "jpg",
+      fact: { en: "A town of cocoa and chocolate, where Van Houten had its factory. Since 2022 Weesp has been part of Amsterdam.",
+              nl: "Een stad van cacao en chocola, waar Van Houten zijn fabriek had. Sinds 2022 hoort Weesp bij Amsterdam." } },
+    { id: "willemstad", display: "Willemstad", shape: "star", lat: 51.6936, lon: 4.4375, country: "nl", ext: "jpg",
+      fact: { en: "A seven-pointed fortress on the Hollandsch Diep, founded in 1583 and named after William of Orange.",
+              nl: "Een zevenpuntige vesting aan het Hollandsch Diep, gesticht in 1583 en genoemd naar Willem van Oranje." } },
+    { id: "woudrichem", display: "Woudrichem", shape: "bastion", lat: 51.815, lon: 5.0017, country: "nl", ext: "jpg",
+      fact: { en: "A tiny fortress town where the Maas and Waal meet. Loevestein Castle lies just across the water.",
+              nl: "Een piepklein vestingstadje waar Maas en Waal samenkomen. Slot Loevestein ligt aan de overkant van het water." } }
   ];
 
   const DIRS = {
@@ -134,6 +244,7 @@
   let shownCard = 0;
 
   // ---------- helpers ----------
+  const cityImage = c => "cities/" + c.id + "." + (c.ext || "png");
   const normalize = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "");
   const idx = (x, y) => y * GRID + x;
   const show = el => el.classList.remove("hidden");
@@ -177,7 +288,7 @@
       imageReady = true;
       if (state === "loading") setState("ready");
     };
-    image.src = "cities/" + city.id + ".png";
+    image.src = cityImage(city);
     startMode = "start";
     setState(image.complete && image.naturalWidth ? "ready" : "loading");
     if (state === "ready") imageReady = true;
@@ -396,7 +507,7 @@
       guessFeedback.className = "feedback bad";
       return;
     }
-    if (answer === normalize(city.id) || answer === normalize(city.display)) {
+    if ([city.id, city.display, ...(city.alt || [])].some(n => normalize(n) === answer)) {
       endRound(true);
       return;
     }
@@ -442,6 +553,7 @@
     $("end-title").textContent = won ? t("end.winTitle") : t("end.loseTitle");
     $("end-text").textContent = won ? t("end.winText", { n: hearts }) : t("end.loseText");
     $("city-name").textContent = city.display;
+    $("city-country").textContent = t("country." + (city.country || "nl"));
     $("city-shape").textContent = t("shape.label", { s: t("shape." + city.shape) });
     $("city-fact").textContent = city.fact[currentLang] || city.fact.en;
   }
@@ -556,11 +668,12 @@
 
   // city card: satellite image, name and singel shape (used in the map popups and the fallback grid)
   const shapeLabels = [];
+  const countryLabels = [];
   function cityCard(c) {
     const fig = document.createElement("figure");
     fig.className = "gallery-item";
     const img = document.createElement("img");
-    img.src = "cities/" + c.id + ".png";
+    img.src = cityImage(c);
     img.alt = c.display;
     img.loading = "lazy";
     img.width = 300; img.height = 300;
@@ -569,12 +682,19 @@
     name.textContent = c.display;
     const shape = document.createElement("span");
     shape.textContent = t("shape." + c.shape);
-    cap.append(name, shape);
+    const country = document.createElement("span");
+    country.className = "country";
+    country.textContent = t("country." + (c.country || "nl"));
+    cap.append(name, country, shape);
+    countryLabels.push([country, c.country || "nl"]);
     fig.append(img, cap);
     shapeLabels.push([shape, c.shape]);
     return fig;
   }
-  onLanguageChange(() => shapeLabels.forEach(([el, sh]) => { el.textContent = t("shape." + sh); }));
+  onLanguageChange(() => {
+    shapeLabels.forEach(([el, sh]) => { el.textContent = t("shape." + sh); });
+    countryLabels.forEach(([el, co]) => { el.textContent = t("country." + co); });
+  });
 
   // "All cities" (folded, it gives the answers away): a map with a pin per city.
   // The map is built the first time the section is opened, so Leaflet gets its real size.
@@ -585,19 +705,41 @@
   let cityMap = null;
 
   function buildMap() {
-    cityMap = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 6, maxZoom: 16 });
+    cityMap = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 4, maxZoom: 16 });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(cityMap);
-    const icon = L.divIcon({ className: "city-pin", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12] });
+    const icon = L.divIcon({ className: "city-pin", html: "<span></span>", iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] });
     const points = [];
     sortedCities.forEach(c => {
       const marker = L.marker([c.lat, c.lon], { icon, title: c.display, alt: c.display, riseOnHover: true }).addTo(cityMap);
       marker.bindPopup(() => cityCard(c), { className: "city-popup", minWidth: 220, maxWidth: 220, autoPanPadding: [24, 24] });
       points.push([c.lat, c.lon]);
     });
-    cityMap.fitBounds(points, { padding: [36, 36] });
+    // start on the Low Countries, where most towns are; a button zooms out to all of them
+    const home = L.latLngBounds(sortedCities.filter(c => c.lon < 8 && c.lat < 54).map(c => [c.lat, c.lon]));
+    const all = L.latLngBounds(points);
+    cityMap.fitBounds(home, { padding: [24, 24] });
+    const ViewControl = L.Control.extend({
+      options: { position: "topright" },
+      onAdd() {
+        const btn = L.DomUtil.create("button", "map-view-btn");
+        btn.type = "button";
+        let wide = false;
+        const label = () => { btn.textContent = t(wide ? "map.home" : "map.all"); };
+        label();
+        onLanguageChange(label);
+        L.DomEvent.disableClickPropagation(btn);
+        L.DomEvent.on(btn, "click", () => {
+          wide = !wide;
+          cityMap.flyToBounds(wide ? all : home, { padding: [24, 24], duration: 0.8 });
+          label();
+        });
+        return btn;
+      },
+    });
+    cityMap.addControl(new ViewControl());
     // wheel zoom only after a click on the map, so the page still scrolls past it
     cityMap.on("click", () => cityMap.scrollWheelZoom.enable());
     mapEl.addEventListener("mouseleave", () => cityMap.scrollWheelZoom.disable());

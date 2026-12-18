@@ -512,6 +512,7 @@ kbd {
   max-width: 420px;
 }
 .city-name { font-family: var(--pixel); font-size: 14px; margin: 0 0 8px; color: var(--pink); text-transform: uppercase; text-shadow: 0 0 8px rgba(var(--pink-rgb), 0.7); }
+.city-country { margin: -4px 0 8px; font-size: 14px; color: var(--muted); }
 .city-shape { margin: 0 0 8px; font-size: 15px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
 .city-fact { margin: 0; font-size: 16px; color: var(--text); }
 
@@ -599,6 +600,18 @@ kbd {
   font-size: 14px;
 }
 .city-map .leaflet-control-zoom a:hover { background: var(--teal); color: var(--pink); }
+.city-map .map-view-btn {
+  cursor: pointer;
+  padding: 8px 10px;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--cyan);
+  background: var(--night);
+  border: 1px solid var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+.city-map .map-view-btn:hover { color: var(--pink); border-color: var(--pink); }
 .city-map .leaflet-control-attribution {
   background: rgba(var(--night-rgb), 0.8);
   color: var(--muted);
@@ -608,7 +621,7 @@ kbd {
 /* pins: a pink neon dot with a slowly pulsing ring */
 .city-pin span {
   position: absolute;
-  inset: 5px;
+  inset: 4px;
   border-radius: 50%;
   background: var(--pink);
   box-shadow: 0 0 4px var(--pink), 0 0 12px rgba(var(--pink-rgb), 0.8);
@@ -643,6 +656,7 @@ kbd {
 .gallery-item figcaption { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; }
 .gallery-item strong { font-family: var(--pixel); font-weight: normal; font-size: 11px; color: var(--pink); text-transform: uppercase; }
 .gallery-item span { font-size: 14px; color: var(--text); }
+.gallery-item span.country { font-size: 13px; color: var(--muted); }
 
 .footer-title { font-family: var(--pixel); font-size: 11px; color: var(--cyan); margin: 0 0 14px; }
 .footer p { margin: 6px 0; }
