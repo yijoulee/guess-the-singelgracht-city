@@ -25,7 +25,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 
 body {
   margin: 0;
@@ -58,36 +58,17 @@ strong.pink { color: var(--pink); }
 
 .hidden { display: none !important; }
 
-/* ---------- top bar ---------- */
-.topbar {
-  position: sticky;
-  top: 0;
+/* ---------- language toggle (the only thing at the top) ---------- */
+.lang {
+  position: fixed;
+  top: 14px;
+  right: 18px;
   z-index: 50;
   display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 12px 24px;
-  background: rgba(var(--night-rgb), 0.9);
-  border-bottom: 1px solid var(--teal);
-  backdrop-filter: blur(6px);
+  border: 1px solid var(--cyan);
+  background: rgba(var(--night-rgb), 0.85);
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb), 0.25);
 }
-.brand {
-  font-family: var(--pixel);
-  font-size: 12px;
-  color: var(--pink);
-  text-decoration: none;
-  text-shadow: var(--glow-pink);
-}
-.nav-links { display: flex; gap: 20px; margin-right: auto; }
-.nav-links a {
-  font-family: var(--pixel);
-  font-size: 10px;
-  color: var(--cyan);
-  text-decoration: none;
-  text-transform: uppercase;
-}
-.nav-links a:hover { text-shadow: var(--glow-cyan); }
-.lang { display: flex; border: 1px solid var(--cyan); }
 .lang button {
   font-family: var(--pixel);
   font-size: 10px;
@@ -595,8 +576,7 @@ kbd {
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .topbar { gap: 12px; padding: 10px 14px; }
-  .nav-links { gap: 12px; }
+  .lang { top: 10px; right: 10px; }
   .hero { min-height: 78vh; }
   .hero-sub, .lead { font-size: 17px; }
   .hero-map { opacity: 0.35; right: -140px; width: 100vw; }

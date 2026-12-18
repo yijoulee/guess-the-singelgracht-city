@@ -3,8 +3,6 @@
 
 const I18N = {
   en: {
-    "nav.intro": "Singelgracht",
-    "nav.play": "Play",
 
     "hero.kicker": "A singelgracht arcade game",
     "hero.t1": "Guess the",
@@ -95,8 +93,6 @@ const I18N = {
   },
 
   nl: {
-    "nav.intro": "Singelgracht",
-    "nav.play": "Spelen",
 
     "hero.kicker": "Een arcadespel over singelgrachten",
     "hero.t1": "Raad de",
