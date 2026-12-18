@@ -1,6 +1,6 @@
 # Guess the Singelgracht City (web version)
 
-A browser version of the Python/turtle game [Guess-the-Gracht-City](https://github.com/yijoulee/Guess-the-Gracht-City), with an introduction to the Dutch singelgracht.
+A browser version of the Python/snake game [Guess-the-Gracht-City](https://github.com/yijoulee/Guess-the-Gracht-City), with an introduction to the Dutch singelgracht.
 
 - `index.html`: the page (intro, shape guide, game, Go deeper, city gallery, credits)
 - `css/style.css`: retro arcade styling
