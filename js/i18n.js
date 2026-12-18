@@ -15,7 +15,7 @@ const I18N = {
     "intro.level": "World 1",
     "intro.title": "What is a singelgracht?",
     "intro.c1.title": "The word",
-    "intro.c1.body": "In Dutch, a <em>gracht</em> is a canal dug through a town, and a <em>singel</em> is the canal or moat that <strong>encircles</strong> it. A <strong class='pink'>singelgracht</strong> is the ring of water around a historic city centre: the moat that once lay just outside the town's walls or ramparts. Seen from above, it still outlines the old town.",
+    "intro.c1.body": "In Dutch, a <em>gracht</em> is a canal dug through a town, and a <em>singel</em> is the canal or moat that <strong>encircles</strong> it. A <span class='pink'>singelgracht</span> is the ring of water around a historic city centre: the moat that once lay just outside the town's walls or ramparts. Seen from above, it still outlines the old town.",
 
     "read.level": "World 2",
     "read.title": "How to read a city from above",
@@ -114,7 +114,7 @@ const I18N = {
     "intro.level": "Wereld 1",
     "intro.title": "Wat is een singelgracht?",
     "intro.c1.title": "Het woord",
-    "intro.c1.body": "Een <em>gracht</em> is een gegraven kanaal door een stad, en een <em>singel</em> is de gracht die de stad <strong>omringt</strong>. Een <strong class='pink'>singelgracht</strong> is de ring van water rond een historische binnenstad: de gracht die vroeger net buiten de stadsmuren of wallen lag. Van bovenaf tekent hij nog steeds de omtrek van de oude stad.",
+    "intro.c1.body": "Een <em>gracht</em> is een gegraven kanaal door een stad, en een <em>singel</em> is de gracht die de stad <strong>omringt</strong>. Een <span class='pink'>singelgracht</span> is de ring van water rond een historische binnenstad: de gracht die vroeger net buiten de stadsmuren of wallen lag. Van bovenaf tekent hij nog steeds de omtrek van de oude stad.",
 
     "read.level": "Wereld 2",
     "read.title": "Een stad lezen van bovenaf",
@@ -201,11 +201,10 @@ const I18N = {
   }
 };
 
-let currentLang = "en";
+let currentLang = "nl";
 try {
   const saved = localStorage.getItem("gtsc-lang");
   if (saved && I18N[saved]) currentLang = saved;
-  else if ((navigator.language || "").toLowerCase().startsWith("nl")) currentLang = "nl";
 } catch (e) { /* storage unavailable */ }
 
 function t(key, vars) {

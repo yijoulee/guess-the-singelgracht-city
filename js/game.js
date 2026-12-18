@@ -705,7 +705,9 @@
   let cityMap = null;
 
   function buildMap() {
-    cityMap = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 4, maxZoom: 16 });
+    cityMap = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 4, maxZoom: 16, zoomControl: false });
+    // + and - drawn as the same thin strokes (the pixel font draws them differently)
+    L.control.zoom({ zoomInText: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5V8.5M1.5 5H8.5"/></svg>', zoomOutText: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5H8.5"/></svg>' }).addTo(cityMap);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -717,16 +719,16 @@
       marker.bindPopup(() => cityCard(c), { className: "city-popup", minWidth: 220, maxWidth: 220, autoPanPadding: [24, 24] });
       points.push([c.lat, c.lon]);
     });
-    // start on the Low Countries, where most towns are; a button zooms out to all of them
+    // start with all towns; a button zooms in on the Low Countries, where most of them are
     const home = L.latLngBounds(sortedCities.filter(c => c.lon < 8 && c.lat < 54).map(c => [c.lat, c.lon]));
     const all = L.latLngBounds(points);
-    cityMap.fitBounds(home, { padding: [24, 24] });
+    cityMap.fitBounds(all, { padding: [24, 24] });
     const ViewControl = L.Control.extend({
       options: { position: "topright" },
       onAdd() {
         const btn = L.DomUtil.create("button", "map-view-btn");
         btn.type = "button";
-        let wide = false;
+        let wide = true;
         const label = () => { btn.textContent = t(wide ? "map.home" : "map.all"); };
         label();
         onLanguageChange(label);

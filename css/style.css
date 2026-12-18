@@ -54,7 +54,7 @@ body::after {
 a { color: var(--pink); }
 em { color: var(--pink); font-style: normal; font-weight: 400; }
 strong { color: var(--cyan); font-weight: 500; }
-strong.pink { color: var(--pink); }
+strong.pink, span.pink { color: var(--pink); }
 
 .hidden { display: none !important; }
 
@@ -599,6 +599,8 @@ kbd {
   font-family: var(--pixel);
   font-size: 14px;
 }
+.city-map .leaflet-control-zoom a { display: flex; align-items: center; justify-content: center; }
+.city-map .leaflet-control-zoom svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; }
 .city-map .leaflet-control-zoom a:hover { background: var(--teal); color: var(--pink); }
 .city-map .map-view-btn {
   cursor: pointer;
