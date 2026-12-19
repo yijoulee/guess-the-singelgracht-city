@@ -848,9 +848,8 @@
     countryLabels.forEach(([el, co]) => { el.textContent = t("country." + co); });
   });
 
-  // "All cities" (folded, it gives the answers away): a map with a pin per city.
+  // City atlas: a map with a pin per city; the pin popups give the answers away.
   // The map is built the first time the section is opened, so Leaflet gets its real size.
-  const fold = document.querySelector(".gallery-fold");
   const mapEl = $("city-map");
   const gallery = $("gallery");
   const sortedCities = [...CITIES].sort((a, b) => a.display.localeCompare(b.display));
@@ -900,10 +899,13 @@
   }
 
   if (window.L) {
-    fold.addEventListener("toggle", () => {
-      if (!fold.open) return;
-      if (!cityMap) buildMap(); else cityMap.invalidateSize();
-    });
+    // build the map when it comes near the screen, so its tiles only load when needed
+    const mapWatch = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      mapWatch.disconnect();
+      buildMap();
+    }, { rootMargin: "300px 0px" });
+    mapWatch.observe(mapEl);
   } else {
     // no Leaflet (offline or blocked): show the plain grid of city cards instead
     hide(mapEl);

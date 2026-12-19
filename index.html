@@ -85,13 +85,11 @@
         <span class="level" data-i18n="gallery.level">World 2</span>
         <h2 data-i18n="gallery.title">City atlas</h2>
       </div>
-      <details class="gallery-fold">
-        <summary data-i18n="gallery.summary">Show every city with its map (spoilers!)</summary>
-        <!-- map of the cities (Leaflet + OpenStreetMap); click a pin to see the city card.
-             If Leaflet cannot load, the plain card grid below is shown instead. -->
-        <div class="city-map" id="city-map" role="region" aria-label="Map of the singelgracht cities"></div>
-        <div class="gallery hidden" id="gallery"></div>
-      </details>
+      <p class="atlas-note" data-i18n="gallery.summary">Click a pin to see the town&#39;s satellite image (spoilers!)</p>
+      <!-- map of the cities (Leaflet + OpenStreetMap); click a pin to see the city card.
+           If Leaflet cannot load, the plain card grid below is shown instead. -->
+      <div class="city-map" id="city-map" role="region" aria-label="Map of the singelgracht cities"></div>
+      <div class="gallery hidden" id="gallery"></div>
     </section>
 
     <section class="read" id="read">

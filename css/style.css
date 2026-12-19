@@ -598,28 +598,13 @@ kbd {
   .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
 }
 
-/* city gallery: folded, because it gives the answers away */
-.gallery-fold summary {
-  cursor: pointer;
-  font-family: var(--pixel);
-  font-size: 11px;
-  line-height: 1.8;
-  color: var(--cyan);
-  padding: 12px 16px;
-  border: 1px solid rgba(var(--cyan-rgb), 0.55);
-  display: inline-block;
+/* city atlas: a short note above the map */
+.atlas-note {
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
 }
-.gallery-fold summary::-webkit-details-marker { display: none; }
-/* ">" marker: points right while folded, down when open */
-.gallery-fold summary::before {
-  content: ">";
-  display: inline-block;
-  margin-right: 12px;
-  transition: transform 0.2s ease;
-}
-.gallery-fold[open] summary::before { transform: rotate(90deg); }
-.gallery-fold summary:hover { box-shadow: var(--glow-cyan); }
-.gallery-fold[open] summary { color: var(--pink); border-color: var(--pink); }
+.atlas-note::before { content: ">"; margin-right: 10px; font-family: var(--pixel); font-size: 11px; color: var(--pink); }
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));

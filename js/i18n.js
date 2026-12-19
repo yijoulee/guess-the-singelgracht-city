@@ -38,7 +38,7 @@ const I18N = {
     "country.se": "Sweden",
     "country.pl": "Poland",
     "map.all": "Show all towns",
-    "map.home": "Back to the Low Countries",
+    "map.home": "Go to the Low Countries",
 
     "play.level": "World 4",
     "play.title": "Play",
@@ -100,7 +100,7 @@ const I18N = {
 
     "gallery.level": "World 2",
     "gallery.title": "City atlas",
-    "gallery.summary": "Show every city with its map (spoilers!)",
+    "gallery.summary": "Click a pin to see the town's satellite image (spoilers!)",
 
     "credits.title": "Credits",
     "footer.text": "Based on the Python game <a href=\"https://github.com/yijoulee/Guess-the-Gracht-City\" target=\"_blank\" rel=\"noopener\">Guess-the-Gracht-City</a>.",
@@ -144,7 +144,7 @@ const I18N = {
     "country.se": "Zweden",
     "country.pl": "Polen",
     "map.all": "Toon alle steden",
-    "map.home": "Terug naar de Lage Landen",
+    "map.home": "Ga naar de Lage Landen",
 
     "play.level": "Wereld 4",
     "play.title": "Spelen",
@@ -206,7 +206,7 @@ const I18N = {
 
     "gallery.level": "Wereld 2",
     "gallery.title": "Stedenatlas",
-    "gallery.summary": "Toon elke stad met haar kaart (spoilers!)",
+    "gallery.summary": "Klik op een pin voor de satellietfoto van de stad (spoilers!)",
 
     "credits.title": "Credits",
     "footer.text": "Gebaseerd op het Python-spel <a href=\"https://github.com/yijoulee/Guess-the-Gracht-City\" target=\"_blank\" rel=\"noopener\">Guess-the-Gracht-City</a>.",
