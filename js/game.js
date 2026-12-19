@@ -215,11 +215,18 @@
   const cardSlot = $("flashcard-slot");
   const guessCard = ovGuess.querySelector(".guess-card");
   const guessPrompt = ovGuess.querySelector(".overlay-text");
-  // phones: show the card under the board; wider screens: inside the Crash! panel
+  const guessBar = $("guess-bar");
+  const cluesEl = $("guess-clues");
+  const choicesEl = $("guess-choices");
+  // phones: the guess box is a compact bar under the board, so the whole board stays visible
   const narrow = window.matchMedia("(max-width: 560px)");
-  const placeCard = () => (narrow.matches ? cardSlot : guessCard).appendChild(cardEl);
-  narrow.addEventListener("change", placeCard);
-  placeCard();
+  // touch devices: no automatic focus on the text box, so the keyboard only opens on a tap
+  const coarse = window.matchMedia("(hover: none) and (pointer: coarse)");
+  const placeGuess = () => {
+    if (narrow.matches) guessBar.appendChild(ovGuess);
+    else screenEl.insertBefore(ovGuess, btnBack);
+    moveCard(0, 0);
+  };
   const startTitle = ovStart.querySelector(".overlay-title");
   const startText = ovStart.querySelector(".overlay-text");
 
@@ -242,11 +249,33 @@
   let cardIndex = 0;
   try { cardIndex = (parseInt(localStorage.getItem("gtsc-card"), 10) || 0) % FLASHCARDS.length; } catch (e) {}
   let shownCard = 0;
+  // clues after wrong guesses (reset every round)
+  const CHOICES_AFTER = 6;    // after this many wrong guesses: four city buttons instead of the text box
+  let wrongCount = 0;
+  let clues = [];             // { k: "country" } | { k: "shape" } | { k: "dist", name, km, dir }
+  let choices = null;         // the four cities offered as buttons, or null
+  let guessedIds = new Set(); // cities already guessed wrong this round
 
   // ---------- helpers ----------
   const cityImage = c => "cities/" + c.id + "." + (c.ext || "png");
   const normalize = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "");
   const idx = (x, y) => y * GRID + x;
+  const matchesCity = (c, answer) => [c.id, c.display, ...(c.alt || [])].some(n => normalize(n) === answer);
+  const rad = d => d * Math.PI / 180;
+  // great-circle distance in km (haversine)
+  function distanceKm(a, b) {
+    const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  }
+  // compass direction from a to b, in 8 steps
+  function compass(a, b) {
+    const y = Math.sin(rad(b.lon - a.lon)) * Math.cos(rad(b.lat));
+    const x = Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) - Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lon - a.lon));
+    const deg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    return ["n", "ne", "e", "se", "s", "sw", "w", "nw"][Math.round(deg / 45) % 8];
+  }
+  const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
   const show = el => el.classList.remove("hidden");
   const hide = el => el.classList.add("hidden");
 
@@ -279,6 +308,11 @@
     revealed = new Uint8Array(GRID * GRID);
     revealTime = new Float64Array(GRID * GRID);
     hearts = MAX_HEARTS;
+    wrongCount = 0;
+    clues = [];
+    choices = null;
+    guessedIds = new Set();
+    renderClues();
     food = null;
     resetSnake();
     hide(ovGuess); hide(ovEnd); hide(btnBack);
@@ -295,8 +329,17 @@
     updateHud();
   }
 
+  // the flash card shows only once a guess is in: after a wrong guess inside the Crash! panel,
+  // under the clues; on the end screen (won or lost) under the board
+  function syncCard() {
+    if (state === "wrong") guessCard.appendChild(cardEl);
+    else cardSlot.appendChild(cardEl);
+    cardSlot.classList.toggle("on", state === "won" || state === "lost");
+  }
+
   function setState(s) {
     state = s;
+    syncCard();
     if (s === "loading" || s === "ready") {
       show(ovStart);
       renderStartText();
@@ -448,6 +491,60 @@
     renderCard();
   }
 
+  // which half of the board the Crash! panel covers: the one with the fewest revealed cells,
+  // so earlier reveals stay visible (a tie: the half away from the crash)
+  function panelHalf() {
+    let top = 0, bottom = 0;
+    for (let y = 0; y < GRID; y++)
+      for (let x = 0; x < GRID; x++)
+        if (revealed[idx(x, y)]) { if (y < GRID / 2) top++; else bottom++; }
+    if (top !== bottom) return top < bottom ? "top" : "bottom";
+    return snake[0].y >= GRID / 2 ? "top" : "bottom";
+  }
+
+  function renderPrompt() {
+    guessPrompt.textContent = choices ? t("guess.pick") : t("guess.prompt");
+  }
+
+  function renderClues() {
+    cluesEl.textContent = "";
+    for (const c of clues) {
+      const li = document.createElement("li");
+      if (c.k === "country") li.textContent = t("clue.country", { c: t("country." + (city.country || "nl")) });
+      else if (c.k === "shape") li.textContent = t("shape.label", { s: t("shape." + city.shape) });
+      else li.textContent = t("clue.dist", { city: c.name, km: c.km, dir: t("dir." + c.dir) });
+      cluesEl.appendChild(li);
+    }
+    cluesEl.classList.toggle("hidden", clues.length === 0);
+  }
+
+  // four buttons: the answer plus three others, same shape first, then same country, then any
+  function buildChoices() {
+    const country = c => c.country || "nl";
+    const pool = CITIES.filter(c => c !== city && !guessedIds.has(c.id));
+    const tiers = [
+      pool.filter(c => c.shape === city.shape),
+      pool.filter(c => c.shape !== city.shape && country(c) === country(city)),
+      pool.filter(c => c.shape !== city.shape && country(c) !== country(city)),
+    ];
+    const others = tiers.flatMap(tier => shuffle(tier)).slice(0, 3);
+    choices = shuffle([city, ...others]);
+  }
+
+  function renderChoices() {
+    choicesEl.textContent = "";
+    if (!choices) return;
+    for (const c of choices) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = c.display;
+      b.disabled = guessedIds.has(c.id);
+      b.addEventListener("click", () => submitGuess(c.display));
+      choicesEl.appendChild(b);
+    }
+  }
+
   function openGuess() {
     setState("guessing");
     nextCard();
@@ -455,14 +552,25 @@
     guessInput.disabled = false;
     guessFeedback.textContent = "";
     guessFeedback.className = "feedback";
-    show(btnGuess);
     hide(btnContinue);
     show(guessPrompt);
-    // put the card on the half of the board away from where the snake crashed
-    ovGuess.dataset.pos = snake[0].y >= GRID / 2 ? "top" : "bottom";
+    renderPrompt();
+    renderClues();
+    if (choices) {
+      renderChoices();
+      show(choicesEl);
+      hide(guessInput); hide(btnGuess);
+    } else {
+      hide(choicesEl);
+      show(guessInput); show(btnGuess);
+    }
+    ovGuess.dataset.pos = panelHalf();
     moveCard(0, 0);
     show(ovGuess);
-    guessInput.focus({ preventScroll: true });
+    if (!coarse.matches) {
+      const first = choices ? choicesEl.querySelector("button:not(:disabled)") : guessInput;
+      if (first) first.focus({ preventScroll: true });
+    }
   }
 
   // the Crash! card can be dragged anywhere on the board, so it never hides the uncovered map
@@ -472,7 +580,7 @@
     guessCard.dataset.x = x; guessCard.dataset.y = y;
   };
   guessCard.addEventListener("pointerdown", e => {
-    if (e.button !== 0 || e.target.closest("input, button, a")) return;
+    if (e.button !== 0 || narrow.matches || e.target.closest("input, button, a")) return;
     const card = guessCard.getBoundingClientRect(), board = ovGuess.getBoundingClientRect();
     drag = {
       id: e.pointerId, sx: e.clientX, sy: e.clientY,
@@ -497,34 +605,59 @@
   };
   guessCard.addEventListener("pointerup", endDrag);
   guessCard.addEventListener("pointercancel", endDrag);
+  narrow.addEventListener("change", placeGuess);
+  placeGuess();
 
-  ovGuess.addEventListener("submit", e => {
-    e.preventDefault();
+  // one clue per wrong guess: 1st the country, 2nd the shape, then distance and direction from the
+  // guessed city (only when the guess is a known city)
+  function addClue(guessed) {
+    if (wrongCount === 1) clues.push({ k: "country" });
+    else if (wrongCount === 2) clues.push({ k: "shape" });
+    else if (guessed && !clues.some(c => c.k === "dist" && c.id === guessed.id)) {
+      clues.push({ k: "dist", id: guessed.id, name: guessed.display,
+                   km: Math.round(distanceKm(guessed, city)), dir: compass(guessed, city) });
+    }
+  }
+
+  function submitGuess(text) {
     if (state !== "guessing") return;
-    const answer = normalize(guessInput.value);
+    const answer = normalize(text);
     if (!answer) {
       guessFeedback.textContent = t("guess.empty");
       guessFeedback.className = "feedback bad";
       return;
     }
-    if ([city.id, city.display, ...(city.alt || [])].some(n => normalize(n) === answer)) {
+    if (matchesCity(city, answer)) {
       endRound(true);
       return;
     }
     hearts--;
+    wrongCount++;
+    const guessed = CITIES.find(c => c !== city && matchesCity(c, answer));
+    if (guessed) guessedIds.add(guessed.id);
+    addClue(guessed);
     updateHud();
     if (hearts <= 0) {
       endRound(false);
       return;
     }
+    if (wrongCount >= CHOICES_AFTER && !choices) buildChoices();
     state = "wrong";
+    syncCard();
     guessInput.disabled = true;
     guessFeedback.textContent = hearts === 1 ? t("guess.wrong1") : t("guess.wrong", { n: hearts });
     guessFeedback.className = "feedback bad";
     hide(btnGuess);
+    hide(choicesEl);
     show(btnContinue);
-    hide(guessPrompt);   // the "Wrong!" line takes its place, keeping the panel the same height
+    hide(guessPrompt);   // the "Wrong!" line takes its place
+    renderClues();
     btnContinue.focus({ preventScroll: true });
+  }
+
+  ovGuess.addEventListener("submit", e => {
+    e.preventDefault();
+    submitGuess(guessInput.value);
   });
 
   btnContinue.addEventListener("click", () => {
@@ -539,6 +672,7 @@
 
   function endRound(won) {
     state = won ? "won" : "lost";
+    syncCard();
     hide(ovGuess);
     const now = performance.now();
     for (let i = 0; i < revealed.length; i++) if (!revealed[i]) { revealed[i] = 1; revealTime[i] = now; }
@@ -653,8 +787,10 @@
   onLanguageChange(() => {
     if (state === "loading" || state === "ready") renderStartText();
     if (state === "won" || state === "lost") renderEndText();
-    if (state === "guessing" || state === "wrong") renderCard();
+    if (state === "guessing" || state === "wrong" || state === "won" || state === "lost") renderCard();
     if (state === "wrong") guessFeedback.textContent = hearts === 1 ? t("guess.wrong1") : t("guess.wrong", { n: hearts });
+    renderPrompt();
+    renderClues();
   });
 
   // ---------- boot ----------

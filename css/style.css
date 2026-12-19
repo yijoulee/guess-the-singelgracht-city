@@ -441,9 +441,40 @@ kbd {
 }
 .guess-card .overlay-text { font-size: 16px; }
 .guess-card .row { align-items: center; width: 100%; }
-/* under-board slot for the flash card on phones: only visible while the Crash! panel is open */
+/* on the board the panel covers at most about 45% of it; longer content scrolls */
+.screen .guess-card { max-height: 45%; overflow-y: auto; overscroll-behavior: contain; }
+.guess-card > * { flex-shrink: 0; }
+/* after a wrong guess the panel also holds the flash card; the game waits, so it may grow */
+.screen .guess-card:has(.flashcard) { max-height: 80%; }
+/* clues after wrong guesses */
+.clues {
+  width: 100%;
+  margin: 0;
+  padding: 6px 0 0;
+  list-style: none;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.45;
+  border-top: 1px dashed rgba(var(--cyan-rgb), 0.35);
+}
+.clues li { position: relative; padding-left: 16px; }
+.clues li::before { content: ">"; position: absolute; left: 0; color: var(--pink); font-family: var(--pixel); font-size: 9px; top: 0.45em; }
+/* after 6 wrong guesses: four city buttons instead of the text box */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.choices .btn { white-space: normal; font-size: 10px; line-height: 1.5; padding: 10px 8px; }
+.choices .btn:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; box-shadow: none; }
+/* phones: the guess box is a compact bar under the board, so the whole board stays visible */
+.guess-bar .guess-overlay { position: static; inset: auto; display: block; margin-top: 14px; padding: 0; background: none; }
+.guess-bar .guess-card { cursor: auto; touch-action: auto; user-select: auto; transform: none !important; padding: 8px 10px 10px; gap: 6px; }
+.guess-bar .guess-card::before { display: none; }
+.guess-bar .overlay-title { font-size: 11px; margin: 0; }
+.guess-bar .guess-card > label.overlay-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.guess-bar .row { flex-wrap: nowrap; gap: 8px; }
+.guess-bar #guess-input { min-width: 0; flex: 1; }
+.guess-bar .row .btn { flex: none; padding: 12px 12px; }
+/* the flash card sits under the board (under the guess bar on phones), once the guess is in */
 .flashcard-slot { display: none; }
-.screen:has(#overlay-guess:not(.hidden)) + .flashcard-slot:has(.flashcard) {
+.flashcard-slot.on {
   display: block;
   margin-top: 18px;
   padding: 10px 14px 12px;

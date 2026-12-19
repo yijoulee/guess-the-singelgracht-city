@@ -67,6 +67,11 @@ const I18N = {
     "guess.wrong": "Wrong! {n} hearts left.",
     "guess.wrong1": "Wrong! Last heart left.",
     "guess.empty": "Type a city name first.",
+    "guess.pick": "Pick the right city:",
+    "clue.country": "Country: {c}",
+    "clue.dist": "Not {city}: {km} km to the {dir}",
+    "dir.n": "north", "dir.ne": "north-east", "dir.e": "east", "dir.se": "south-east",
+    "dir.s": "south", "dir.sw": "south-west", "dir.w": "west", "dir.nw": "north-west",
     "card.label": "Did you know? · {n}/{total}",
 
     "end.winTitle": "You got it!",
@@ -166,6 +171,11 @@ const I18N = {
     "guess.wrong": "Fout! Nog {n} hartjes.",
     "guess.wrong1": "Fout! Nog maar één hartje.",
     "guess.empty": "Typ eerst een stadsnaam.",
+    "guess.pick": "Kies de juiste stad:",
+    "clue.country": "Land: {c}",
+    "clue.dist": "Niet {city}: {km} km naar het {dir}",
+    "dir.n": "noorden", "dir.ne": "noordoosten", "dir.e": "oosten", "dir.se": "zuidoosten",
+    "dir.s": "zuiden", "dir.sw": "zuidwesten", "dir.w": "westen", "dir.nw": "noordwesten",
     "card.label": "Wist je dat? · {n}/{total}",
 
     "end.winTitle": "Goed geraden!",

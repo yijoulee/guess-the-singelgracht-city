@@ -181,11 +181,13 @@
             </div>
           </div>
 
-          <!-- Guess dialog: sits on the board, on the half away from the crash -->
+          <!-- Guess dialog: on the board, on the half with the fewest revealed cells (phones: a bar under the board) -->
           <form class="guess-overlay hidden" id="overlay-guess" autocomplete="off">
             <div class="guess-card">
               <p class="overlay-title" data-i18n="guess.title">Crash!</p>
               <label class="overlay-text" for="guess-input" data-i18n="guess.prompt">Which city is it?</label>
+              <!-- after 6 wrong guesses the text box is replaced by four city buttons -->
+              <div class="choices hidden" id="guess-choices"></div>
               <div class="row">
                 <input id="guess-input" type="text" list="city-options" maxlength="40" spellcheck="false" autocapitalize="off" data-i18n-placeholder="guess.placeholder" placeholder="Type a city">
                 <button type="submit" class="btn btn-primary" id="btn-guess" data-i18n="guess.btn">Guess</button>
@@ -193,19 +195,24 @@
               </div>
               <datalist id="city-options"></datalist>
               <p class="feedback" id="guess-feedback" aria-live="polite"></p>
-              <!-- one singelgracht flash card per crash -->
-              <div class="flashcard" id="flashcard">
-                <p class="flashcard-label" id="flashcard-label"></p>
-                <p class="flashcard-title" id="flashcard-title"></p>
-                <p class="flashcard-text" id="flashcard-text"></p>
-              </div>
+              <!-- clues after wrong guesses: country, shape, then distance and direction -->
+              <ul class="clues hidden" id="guess-clues" aria-live="polite"></ul>
             </div>
           </form>
 
           <button type="button" class="btn btn-small hidden" id="btn-back" data-i18n="end.back">Back</button>
         </div>
-        <!-- on phones the flash card moves here, under the board, so it does not cover the map -->
-        <div class="flashcard-slot" id="flashcard-slot"></div>
+        <!-- phones: the guess box moves here, as a compact bar under the board -->
+        <div class="guess-bar" id="guess-bar"></div>
+        <!-- one singelgracht flash card per crash, shown once the guess is in:
+             in the Crash! panel after a wrong guess, here under the board on the end screen -->
+        <div class="flashcard-slot" id="flashcard-slot">
+          <div class="flashcard" id="flashcard">
+            <p class="flashcard-label" id="flashcard-label"></p>
+            <p class="flashcard-title" id="flashcard-title"></p>
+            <p class="flashcard-text" id="flashcard-text"></p>
+          </div>
+        </div>
 
         <div class="dpad" aria-label="Direction buttons">
           <button type="button" data-dir="up" aria-label="Up">&#9650;</button>
