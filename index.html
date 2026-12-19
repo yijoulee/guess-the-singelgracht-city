@@ -79,9 +79,24 @@
       </div>
     </section>
 
+    <!-- ============ CITY ATLAS (folded: it gives the answers away) ============ -->
+    <section class="gallery-section" id="cities">
+      <div class="section-head">
+        <span class="level" data-i18n="gallery.level">World 2</span>
+        <h2 data-i18n="gallery.title">City atlas</h2>
+      </div>
+      <details class="gallery-fold">
+        <summary data-i18n="gallery.summary">Show every city with its map (spoilers!)</summary>
+        <!-- map of the cities (Leaflet + OpenStreetMap); click a pin to see the city card.
+             If Leaflet cannot load, the plain card grid below is shown instead. -->
+        <div class="city-map" id="city-map" role="region" aria-label="Map of the singelgracht cities"></div>
+        <div class="gallery hidden" id="gallery"></div>
+      </details>
+    </section>
+
     <section class="read" id="read">
       <div class="section-head">
-        <span class="level" data-i18n="read.level">World 2</span>
+        <span class="level" data-i18n="read.level">World 3</span>
         <h2 data-i18n="read.title">How to read a city from above</h2>
       </div>
       <p class="lead" data-i18n="read.lead"></p>
@@ -135,7 +150,7 @@
     <!-- ============ GAME ============ -->
     <section class="play" id="play">
       <div class="section-head">
-        <span class="level" data-i18n="play.level">Final world</span>
+        <span class="level" data-i18n="play.level">World 4</span>
         <h2 data-i18n="play.title">Play</h2>
       </div>
 
@@ -163,7 +178,6 @@
             <button type="button" class="btn btn-primary" id="btn-start" data-i18n="start.btn">Start</button>
             <p class="overlay-hint" data-i18n="start.hint">Space / Enter</p>
           </div>
-
 
           <!-- End screen -->
           <div class="overlay hidden" id="overlay-end">
@@ -197,6 +211,8 @@
               <p class="feedback" id="guess-feedback" aria-live="polite"></p>
               <!-- clues after wrong guesses: country, shape, then distance and direction -->
               <ul class="clues hidden" id="guess-clues" aria-live="polite"></ul>
+              <!-- from the 3rd wrong guess: give up and see the whole map (the flash card goes above it) -->
+              <button type="button" class="btn-quit hidden" id="btn-quit" data-i18n="guess.quit">Quit · view map</button>
             </div>
           </form>
 
@@ -240,20 +256,6 @@
       </div>
     </section>
 
-    <!-- ============ CITY GALLERY (folded: it gives the answers away) ============ -->
-    <section class="gallery-section" id="cities">
-      <div class="section-head">
-        <span class="level" data-i18n="gallery.level">Level select</span>
-        <h2 data-i18n="gallery.title">All cities</h2>
-      </div>
-      <details class="gallery-fold">
-        <summary data-i18n="gallery.summary">Show every city with its map (spoilers!)</summary>
-        <!-- map of the cities (Leaflet + OpenStreetMap); click a pin to see the city card.
-             If Leaflet cannot load, the plain card grid below is shown instead. -->
-        <div class="city-map" id="city-map" role="region" aria-label="Map of the singelgracht cities"></div>
-        <div class="gallery hidden" id="gallery"></div>
-      </details>
-    </section>
   </main>
 
   <footer class="footer" id="credits">

@@ -218,6 +218,8 @@
   const guessBar = $("guess-bar");
   const cluesEl = $("guess-clues");
   const choicesEl = $("guess-choices");
+  const btnQuit = $("btn-quit");
+  const QUIT_AFTER = 3;       // from this many wrong guesses: a quiet "Quit · view map" button
   // phones: the guess box is a compact bar under the board, so the whole board stays visible
   const narrow = window.matchMedia("(max-width: 560px)");
   // touch devices: no automatic focus on the text box, so the keyboard only opens on a tap
@@ -255,6 +257,7 @@
   let clues = [];             // { k: "country" } | { k: "shape" } | { k: "dist", name, km, dir }
   let choices = null;         // the four cities offered as buttons, or null
   let guessedIds = new Set(); // cities already guessed wrong this round
+  let gaveUp = false;         // the round ended with "Quit · view map"
 
   // ---------- helpers ----------
   const cityImage = c => "cities/" + c.id + "." + (c.ext || "png");
@@ -312,6 +315,7 @@
     clues = [];
     choices = null;
     guessedIds = new Set();
+    gaveUp = false;
     renderClues();
     food = null;
     resetSnake();
@@ -332,7 +336,7 @@
   // the flash card shows only once a guess is in: after a wrong guess inside the Crash! panel,
   // under the clues; on the end screen (won or lost) under the board
   function syncCard() {
-    if (state === "wrong") guessCard.appendChild(cardEl);
+    if (state === "wrong") guessCard.insertBefore(cardEl, btnQuit);
     else cardSlot.appendChild(cardEl);
     cardSlot.classList.toggle("on", state === "won" || state === "lost");
   }
@@ -553,6 +557,7 @@
     guessFeedback.textContent = "";
     guessFeedback.className = "feedback";
     hide(btnContinue);
+    hide(btnQuit);
     show(guessPrompt);
     renderPrompt();
     renderClues();
@@ -651,6 +656,7 @@
     hide(choicesEl);
     show(btnContinue);
     hide(guessPrompt);   // the "Wrong!" line takes its place
+    btnQuit.classList.toggle("hidden", wrongCount < QUIT_AFTER);
     renderClues();
     btnContinue.focus({ preventScroll: true });
   }
@@ -658,6 +664,16 @@
   ovGuess.addEventListener("submit", e => {
     e.preventDefault();
     submitGuess(guessInput.value);
+  });
+
+  // give up: end the round and go straight to the fully revealed map ("Back" shows the result card)
+  btnQuit.addEventListener("click", () => {
+    if (state !== "wrong") return;
+    gaveUp = true;
+    endRound(false);
+    hide(ovEnd);
+    show(btnBack);
+    btnBack.focus({ preventScroll: true });
   });
 
   btnContinue.addEventListener("click", () => {
@@ -685,7 +701,7 @@
   function renderEndText() {
     const won = state === "won";
     $("end-title").textContent = won ? t("end.winTitle") : t("end.loseTitle");
-    $("end-text").textContent = won ? t("end.winText", { n: hearts }) : t("end.loseText");
+    $("end-text").textContent = won ? t("end.winText", { n: hearts }) : t(gaveUp ? "end.quitText" : "end.loseText");
     $("city-name").textContent = city.display;
     $("city-country").textContent = t("country." + (city.country || "nl"));
     $("city-shape").textContent = t("shape.label", { s: t("shape." + city.shape) });

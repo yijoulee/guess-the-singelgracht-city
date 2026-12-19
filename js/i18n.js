@@ -17,7 +17,7 @@ const I18N = {
     "intro.c1.title": "The word",
     "intro.c1.body": "In Dutch, a <em>gracht</em> is a canal dug through a town, and a <em>singel</em> is the canal or moat that <strong>encircles</strong> it. A <span class='pink'>singelgracht</span> is the ring of water around a historic city centre: the moat that once lay just outside the town's walls or ramparts. Seen from above, it still outlines the old town.",
 
-    "read.level": "World 2",
+    "read.level": "World 3",
     "read.title": "How to read a city from above",
     "read.lead": "From a satellite the singel is a dark line of water wrapped around a dense, older street pattern. Its shape is your best clue in the game.",
     "read.star.body": "Sharp bastions all the way round, sometimes with a double moat. Typical of small fortified towns.",
@@ -40,7 +40,7 @@ const I18N = {
     "map.all": "Show all towns",
     "map.home": "Back to the Low Countries",
 
-    "play.level": "World 3",
+    "play.level": "World 4",
     "play.title": "Play",
     "howto.keys": "or WASD to steer (swipe on phones)",
     "howto.food": "A longer snake reveals more when it crashes, so eat before you crash.",
@@ -68,6 +68,7 @@ const I18N = {
     "guess.wrong1": "Wrong! Last heart left.",
     "guess.empty": "Type a city name first.",
     "guess.pick": "Pick the right city:",
+    "guess.quit": "Quit · view map",
     "clue.country": "Country: {c}",
     "clue.dist": "Not {city}: {km} km to the {dir}",
     "dir.n": "north", "dir.ne": "north-east", "dir.e": "east", "dir.se": "south-east",
@@ -78,6 +79,7 @@ const I18N = {
     "end.winText": "Score: {n} ❤ left.",
     "end.loseTitle": "Game over",
     "end.loseText": "Out of hearts. Score: 0.",
+    "end.quitText": "You gave up. Score: 0.",
     "end.again": "New city",
     "end.view": "View map",
     "end.back": "Back",
@@ -96,8 +98,8 @@ const I18N = {
     "deeper.d5.title": "From walls to parks",
     "deeper.d5.body": "In the 19th century the fortifications became useless and most ramparts were removed. Towns turned them into landscape parks, often designed by the Zocher family, such as the park along Utrecht's singel and the <em>Singelpark</em> that now loops around central Leiden. The water stayed, because it still drained the town.",
 
-    "gallery.level": "Level select",
-    "gallery.title": "All cities",
+    "gallery.level": "World 2",
+    "gallery.title": "City atlas",
     "gallery.summary": "Show every city with its map (spoilers!)",
 
     "credits.title": "Credits",
@@ -121,7 +123,7 @@ const I18N = {
     "intro.c1.title": "Het woord",
     "intro.c1.body": "Een <em>gracht</em> is een gegraven kanaal door een stad, en een <em>singel</em> is de gracht die de stad <strong>omringt</strong>. Een <span class='pink'>singelgracht</span> is de ring van water rond een historische binnenstad: de gracht die vroeger net buiten de stadsmuren of wallen lag. Van bovenaf tekent hij nog steeds de omtrek van de oude stad.",
 
-    "read.level": "Wereld 2",
+    "read.level": "Wereld 3",
     "read.title": "Een stad lezen van bovenaf",
     "read.lead": "Vanuit een satelliet is de singel een donkere lijn water rond een dicht, ouder stratenpatroon. De vorm ervan is je beste aanwijzing in het spel.",
     "read.star.body": "Scherpe bastions rondom, soms met een dubbele gracht. Typisch voor kleine vestingsteden.",
@@ -144,7 +146,7 @@ const I18N = {
     "map.all": "Toon alle steden",
     "map.home": "Terug naar de Lage Landen",
 
-    "play.level": "Wereld 3",
+    "play.level": "Wereld 4",
     "play.title": "Spelen",
     "howto.keys": "of WASD om te sturen (vegen op telefoons)",
     "howto.food": "Een langere slang onthult meer als hij botst, dus eet eerst voordat je botst.",
@@ -172,6 +174,7 @@ const I18N = {
     "guess.wrong1": "Fout! Nog maar één hartje.",
     "guess.empty": "Typ eerst een stadsnaam.",
     "guess.pick": "Kies de juiste stad:",
+    "guess.quit": "Stoppen · bekijk kaart",
     "clue.country": "Land: {c}",
     "clue.dist": "Niet {city}: {km} km naar het {dir}",
     "dir.n": "noorden", "dir.ne": "noordoosten", "dir.e": "oosten", "dir.se": "zuidoosten",
@@ -182,6 +185,7 @@ const I18N = {
     "end.winText": "Score: nog {n} ❤ over.",
     "end.loseTitle": "Game over",
     "end.loseText": "Geen hartjes meer. Score: 0.",
+    "end.quitText": "Opgegeven. Score: 0.",
     "end.again": "Nieuwe stad",
     "end.view": "Bekijk kaart",
     "end.back": "Terug",
@@ -200,8 +204,8 @@ const I18N = {
     "deeper.d5.title": "Van wallen naar parken",
     "deeper.d5.body": "In de 19de eeuw werden de vestingwerken overbodig en werden de meeste wallen afgegraven. Steden maakten er wandelparken van, vaak ontworpen door de familie Zocher, zoals het park langs de Utrechtse singel en het <em>Singelpark</em> dat nu om de binnenstad van Leiden loopt. Het water bleef, want het voerde nog steeds water af.",
 
-    "gallery.level": "Level select",
-    "gallery.title": "Alle steden",
+    "gallery.level": "Wereld 2",
+    "gallery.title": "Stedenatlas",
     "gallery.summary": "Toon elke stad met haar kaart (spoilers!)",
 
     "credits.title": "Credits",

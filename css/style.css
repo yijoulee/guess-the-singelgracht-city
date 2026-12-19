@@ -111,11 +111,11 @@ strong.pink, span.pink { color: var(--pink); }
 /* ---------- hero ---------- */
 .hero {
   position: relative;
-  min-height: 86vh;
+  min-height: 572px;         /* tall enough for the Middelburg drawing */
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 60px 24px;
+  padding: 60px 24px 24px;   /* bottom matches the 24px under every other section */
   max-width: 1100px;
   margin: 0 auto;
   overflow: hidden;
@@ -462,6 +462,22 @@ kbd {
 /* after 6 wrong guesses: four city buttons instead of the text box */
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 .choices .btn { white-space: normal; font-size: 10px; line-height: 1.5; padding: 10px 8px; }
+/* quiet give-up link under the flash card, from the 3rd wrong guess */
+.btn-quit {
+  align-self: flex-end;
+  margin-top: 2px;
+  padding: 4px 0;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 1px dashed rgba(var(--cyan-rgb), 0.4);
+  cursor: pointer;
+}
+.btn-quit:hover, .btn-quit:focus-visible { color: var(--pink); border-bottom-color: var(--pink); outline: none; }
 .choices .btn:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; box-shadow: none; }
 /* phones: the guess box is a compact bar under the board, so the whole board stays visible */
 .guess-bar .guess-overlay { position: static; inset: auto; display: block; margin-top: 14px; padding: 0; background: none; }
@@ -705,7 +721,7 @@ kbd {
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .lang { top: 10px; right: 10px; }
-  .hero { min-height: 78vh; }
+  .hero { min-height: auto; padding-top: 72px; }
   .hero-sub, .lead { font-size: 17px; }
   .hero-map { opacity: 0.35; right: -140px; width: 100vw; }
   .hud-value { font-size: 12px; }
